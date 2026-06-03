@@ -4,181 +4,327 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>扶輪社執行秘書面試考核表</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
-:root{--pu:#534AB7;--puL:#EEEDFE;--puD:#3C3489;--gn:#27500A;--gnL:#EAF3DE;--am:#633806;--amL:#FAEEDA;--rd:#791F1F;--rdL:#FCEBEB;--tl:#085041;--tlL:#E1F5EE;--bg:#FAFAF8;--sur:#fff;--bd:#E0DED8;--tx:#1A1A18;--tx2:#5A5A56;--tx3:#9A9A96;}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang TC','Noto Sans TC',sans-serif;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.5;}
-.topbar{background:var(--sur);border-bottom:1px solid var(--bd);padding:0 20px;height:50px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
-.logo{width:30px;height:30px;background:var(--pu);border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700;flex-shrink:0;}
-.topbar h1{font-size:15px;font-weight:600;margin-left:10px;}
-.topbar-right{display:flex;gap:8px;}
-.main{max-width:740px;margin:0 auto;padding:20px 16px 40px;}
-.card{background:var(--sur);border:1px solid var(--bd);border-radius:10px;padding:16px 18px;margin-bottom:14px;}
-.card-title{font-size:11px;font-weight:600;color:var(--tx2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;}
-.info-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
-.field label{display:block;font-size:11px;color:var(--tx3);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em;}
-.field input,.field textarea{width:100%;background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:7px 10px;font-size:13px;color:var(--tx);font-family:inherit;outline:none;transition:border .15s;}
-.field input:focus,.field textarea:focus{border-color:#AFA9EC;}
-.field textarea{resize:none;min-height:60px;}
-.q-sec{background:var(--sur);border:1px solid var(--bd);border-radius:10px;margin-bottom:10px;overflow:hidden;}
-.q-sec-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--bg);cursor:pointer;user-select:none;}
-.q-sec-head:hover{background:#EEECEA;}
-.q-sec-title{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;}
-.sec-num{width:22px;height:22px;border-radius:5px;background:var(--puL);color:var(--puD);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;}
-.wpill{font-size:10px;background:var(--sur);border:1px solid var(--bd);border-radius:20px;padding:2px 7px;color:var(--tx2);font-weight:400;}
-.sec-avg{font-size:12px;font-weight:600;color:var(--tx3);}
-.q-body{padding:14px;display:flex;flex-direction:column;gap:14px;}
-.q-sec.col .q-body{display:none;}
-.chevron{font-size:13px;color:var(--tx3);transition:transform .2s;}
-.q-sec.col .chevron{transform:rotate(-90deg);}
-.q-block{padding-bottom:12px;border-bottom:1px solid #F0F0EA;}
-.q-block:last-child{border-bottom:none;padding-bottom:0;}
-.q-label{font-size:12px;font-weight:600;margin-bottom:5px;}
-.q-prompt{font-size:11px;color:var(--tx2);background:var(--bg);padding:7px 10px;border-radius:6px;margin-bottom:8px;line-height:1.6;}
-.stars{display:flex;align-items:center;gap:4px;margin-bottom:8px;}
-.star{font-size:22px;cursor:pointer;color:#DDD;line-height:1;transition:color .1s;}
-.star.on{color:#EF9F27;}
-.slbl{font-size:11px;color:var(--tx3);margin-left:5px;}
-.flbl{font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;}
-.flags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px;}
-.flag{font-size:10px;padding:3px 9px;border-radius:20px;cursor:pointer;border:1px solid;transition:all .12s;user-select:none;}
-.flag.g{background:var(--gnL);color:var(--gn);border-color:#97C459;}
-.flag.g.on{background:#97C459;color:#173404;}
-.flag.r{background:var(--rdL);color:var(--rd);border-color:#F09595;}
-.flag.r.on{background:#F09595;color:#501313;}
-.note-inp{width:100%;font-size:11px;min-height:40px;resize:none;background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:6px 8px;color:var(--tx);font-family:inherit;outline:none;margin-top:6px;}
-.note-inp:focus{border-color:#AFA9EC;}
-.summary-card{background:var(--sur);border:1px solid var(--bd);border-radius:10px;overflow:hidden;margin-top:6px;}
-.sum-head{padding:12px 16px;background:var(--bg);font-size:12px;font-weight:600;color:var(--tx2);text-transform:uppercase;letter-spacing:.05em;}
-.sum-body{padding:14px 16px;display:flex;flex-direction:column;gap:12px;}
-.bars{display:flex;flex-direction:column;gap:9px;}
-.bar-row{display:flex;align-items:center;gap:10px;}
-.bar-name{font-size:12px;color:var(--tx2);width:78px;flex-shrink:0;}
-.bar-track{flex:1;height:7px;background:var(--bg);border-radius:4px;border:1px solid var(--bd);overflow:hidden;}
-.bar-fill{height:100%;border-radius:4px;transition:width .4s;}
-.bar-val{font-size:12px;font-weight:600;width:32px;text-align:right;flex-shrink:0;}
-.total-row{display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--bd);}
-.total-score{font-size:32px;font-weight:800;color:var(--pu);}
-.verdict-badge{font-size:12px;padding:4px 12px;border-radius:20px;font-weight:600;}
-.btn{padding:7px 14px;border-radius:6px;border:1px solid var(--bd);background:var(--sur);color:var(--tx);font-size:12px;font-weight:500;cursor:pointer;font-family:inherit;transition:all .15s;}
-.btn:hover{background:var(--bg);}
-.btn.primary{background:var(--puL);color:var(--puD);border-color:#AFA9EC;}
-.btn.primary:hover{background:#CECBF6;}
-.btn.danger{background:var(--rdL);color:var(--rd);border-color:#F09595;}
-.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;}
-.copy-toast{display:none;background:var(--gnL);color:var(--gn);border:1px solid #97C459;border-radius:8px;padding:10px 14px;font-size:12px;margin-bottom:10px;line-height:1.6;}
-@media(max-width:540px){.info-grid{grid-template-columns:1fr 1fr;}}
-@media print{.topbar,.btn-row,.no-print{display:none!important;}.q-sec.col .q-body{display:flex!important;}body{background:#fff;}.main{padding:0;max-width:100%;}}
+:root{
+  --ink:#1C1B18;--ink2:#4A4840;--ink3:#8A8680;
+  --gold:#B8962E;--goldL:#F7F0DC;--goldD:#8A6E1A;
+  --teal:#0F6E56;--tealL:#E1F5EE;
+  --red:#9B2C2C;--redL:#FEF0F0;
+  --green:#2D6A2D;--greenL:#EEF7EE;
+  --amber:#8A5A00;--amberL:#FFF8E7;
+  --bg:#FDFCF8;--sur:#FFFFFF;
+  --bd:#E8E4DA;--bd2:#D4CFC4;
+  --r:10px;
+}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6;}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--ink);padding:0 24px;height:54px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;}
+.topbar-brand{display:flex;align-items:center;gap:12px;}
+.topbar-logo{width:32px;height:32px;border:1.5px solid var(--gold);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:'Noto Serif TC',serif;font-size:14px;font-weight:700;}
+.topbar-title{color:#fff;font-size:15px;font-weight:500;letter-spacing:.02em;}
+.topbar-sub{color:var(--ink3);font-size:11px;margin-top:1px;}
+.topbar-actions{display:flex;gap:8px;}
+.tb-btn{padding:6px 14px;border-radius:6px;border:1px solid rgba(255,255,255,.15);background:transparent;color:rgba(255,255,255,.8);font-size:11px;font-weight:500;cursor:pointer;font-family:inherit;transition:all .15s;letter-spacing:.02em;}
+.tb-btn:hover{background:rgba(255,255,255,.1);color:#fff;}
+.tb-btn.gold{background:var(--gold);border-color:var(--gold);color:#fff;}
+.tb-btn.gold:hover{background:var(--goldD);}
+
+/* ── LAYOUT ── */
+.main{max-width:780px;margin:0 auto;padding:28px 20px 60px;}
+
+/* ── HERO ── */
+.hero{background:var(--ink);border-radius:14px;padding:28px 32px;margin-bottom:24px;position:relative;overflow:hidden;}
+.hero::before{content:"";position:absolute;top:-40px;right:-40px;width:180px;height:180px;border:1px solid rgba(184,150,46,.15);border-radius:50%;}
+.hero::after{content:"";position:absolute;top:-20px;right:-20px;width:120px;height:120px;border:1px solid rgba(184,150,46,.1);border-radius:50%;}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(184,150,46,.15);border:1px solid rgba(184,150,46,.3);border-radius:20px;padding:3px 12px;font-size:10px;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px;}
+.hero h1{font-family:'Noto Serif TC',serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:6px;letter-spacing:.03em;}
+.hero-sub{font-size:12px;color:rgba(255,255,255,.45);letter-spacing:.03em;}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:22px;}
+.hero-field label{display:block;font-size:10px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;}
+.hero-field input{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:8px 12px;font-size:13px;color:#fff;font-family:inherit;outline:none;transition:border .15s;}
+.hero-field input:focus{border-color:rgba(184,150,46,.5);}
+.hero-field input::placeholder{color:rgba(255,255,255,.2);}
+
+/* ── SECTION ── */
+.sec{background:var(--sur);border:1px solid var(--bd);border-radius:var(--r);margin-bottom:12px;overflow:hidden;}
+.sec-head{display:flex;align-items:center;justify-content:space-between;padding:13px 18px;background:var(--bg);cursor:pointer;user-select:none;transition:background .15s;}
+.sec-head:hover{background:#F5F2EA;}
+.sec-head-l{display:flex;align-items:center;gap:10px;}
+.sec-idx{width:24px;height:24px;border-radius:5px;background:var(--ink);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;font-family:'Noto Serif TC',serif;}
+.sec-name{font-size:13px;font-weight:600;color:var(--ink);letter-spacing:.02em;}
+.sec-weight{font-size:10px;background:var(--goldL);border:1px solid rgba(184,150,46,.3);border-radius:20px;padding:2px 8px;color:var(--goldD);font-weight:500;}
+.sec-avg{font-size:13px;font-weight:600;color:var(--ink3);}
+.chevron{font-size:12px;color:var(--ink3);transition:transform .2s;}
+.sec.col .chevron{transform:rotate(-90deg);}
+.sec-body{padding:18px;display:flex;flex-direction:column;gap:20px;}
+.sec.col .sec-body{display:none;}
+
+/* ── QUESTION ── */
+.q-block{padding-bottom:18px;border-bottom:1px solid var(--bd);}
+.q-block:last-child{padding-bottom:0;border-bottom:none;}
+.q-num{display:inline-block;font-size:10px;font-weight:600;color:var(--gold);letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px;}
+.q-title{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:6px;line-height:1.4;}
+.q-prompt{font-size:12px;color:var(--ink2);background:var(--bg);border-left:3px solid var(--gold);padding:8px 12px;border-radius:0 6px 6px 0;margin-bottom:12px;line-height:1.7;}
+
+/* Stars */
+.star-row{display:flex;align-items:center;gap:5px;margin-bottom:12px;}
+.star{font-size:24px;cursor:pointer;color:#DDD;line-height:1;transition:color .1s,transform .1s;}
+.star.on{color:#D4A017;}
+.star:hover{transform:scale(1.15);}
+.star-lbl{font-size:11px;color:var(--ink3);margin-left:6px;min-width:40px;}
+.star-bar{height:3px;border-radius:2px;background:var(--bd);margin-bottom:12px;overflow:hidden;}
+.star-bar-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,#D4A017,#B8962E);transition:width .3s;}
+
+/* Flags */
+.flag-section{margin-bottom:10px;}
+.flag-lbl{font-size:10px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;display:flex;align-items:center;gap:5px;}
+.flag-lbl::before{content:"";width:6px;height:6px;border-radius:50%;}
+.flag-lbl.g::before{background:var(--green);}
+.flag-lbl.r::before{background:var(--red);}
+.flags{display:flex;flex-wrap:wrap;gap:5px;}
+.flag{font-size:11px;padding:4px 10px;border-radius:20px;cursor:pointer;border:1px solid;transition:all .15s;user-select:none;font-weight:400;}
+.flag.g{background:var(--greenL);color:var(--green);border-color:rgba(45,106,45,.25);}
+.flag.g.on{background:var(--green);color:#fff;border-color:var(--green);}
+.flag.r{background:var(--redL);color:var(--red);border-color:rgba(155,44,44,.2);}
+.flag.r.on{background:var(--red);color:#fff;border-color:var(--red);}
+.note-inp{width:100%;font-size:12px;min-height:44px;resize:none;background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:8px 10px;color:var(--ink);font-family:inherit;outline:none;margin-top:8px;transition:border .15s;line-height:1.6;}
+.note-inp:focus{border-color:rgba(184,150,46,.4);}
+.note-inp::placeholder{color:var(--ink3);}
+
+/* Overall */
+.overall-card{background:var(--sur);border:1px solid var(--bd);border-radius:var(--r);padding:18px;margin-bottom:12px;}
+.overall-card h3{font-size:12px;font-weight:600;color:var(--ink2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.overall-card h3::after{content:"";flex:1;height:1px;background:var(--bd);}
+
+/* ── SUMMARY ── */
+.summary{background:var(--ink);border-radius:14px;padding:24px 28px;margin-top:8px;}
+.summary-title{font-family:'Noto Serif TC',serif;font-size:13px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;margin-bottom:18px;display:flex;align-items:center;gap:10px;}
+.summary-title::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.08);}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
+.sum-score-box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px;text-align:center;}
+.sum-score-lbl{font-size:10px;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px;}
+.sum-score-val{font-family:'Noto Serif TC',serif;font-size:48px;font-weight:700;color:var(--gold);line-height:1;}
+.sum-score-sub{font-size:11px;color:rgba(255,255,255,.3);margin-top:6px;}
+.verdict-box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:18px;display:flex;flex-direction:column;justify-content:center;}
+.verdict-val{font-size:16px;font-weight:600;color:#fff;margin-bottom:6px;}
+.verdict-rec{font-size:11px;color:rgba(255,255,255,.4);line-height:1.6;}
+.verdict-pill{display:inline-block;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:600;margin-bottom:10px;}
+.bars{display:flex;flex-direction:column;gap:10px;}
+.bar-row{display:flex;align-items:center;gap:12px;}
+.bar-name{font-size:11px;color:rgba(255,255,255,.4);width:72px;flex-shrink:0;}
+.bar-track{flex:1;height:5px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:3px;transition:width .5s ease;}
+.bar-val{font-size:11px;font-weight:600;width:28px;text-align:right;flex-shrink:0;}
+
+/* ── TOAST ── */
+.toast{display:none;background:var(--greenL);color:var(--green);border:1px solid rgba(45,106,45,.3);border-radius:8px;padding:10px 14px;font-size:12px;margin-bottom:12px;line-height:1.6;}
+
+/* ── BUTTONS ── */
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
+.btn{padding:8px 16px;border-radius:7px;border:1px solid var(--bd2);background:var(--sur);color:var(--ink);font-size:12px;font-weight:500;cursor:pointer;font-family:inherit;transition:all .15s;}
+.btn:hover{background:var(--bg);border-color:var(--ink3);}
+.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink);}
+.btn.primary:hover{background:#333;}
+.btn.gold{background:var(--gold);color:#fff;border-color:var(--gold);}
+.btn.gold:hover{background:var(--goldD);}
+.btn.danger{background:var(--redL);color:var(--red);border-color:rgba(155,44,44,.25);}
+
+/* ── PRINT ── */
+@media print{
+  .topbar,.btn-row,.toast,.no-print{display:none!important;}
+  .hero{background:#1C1B18 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .summary{background:#1C1B18 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .sec.col .sec-body{display:flex!important;}
+  .main{padding:0;max-width:100%;}
+  body{background:#fff;}
+}
+@media(max-width:560px){
+  .hero-grid{grid-template-columns:1fr 1fr;}
+  .sum-grid{grid-template-columns:1fr;}
+  .topbar-sub{display:none;}
+}
 </style>
 </head>
 <body>
+
 <div class="topbar no-print">
-  <div style="display:flex;align-items:center;">
-    <div class="logo">扶</div>
-    <h1 style="margin-left:10px;">執行秘書面試考核表</h1>
+  <div class="topbar-brand">
+    <div class="topbar-logo">扶</div>
+    <div>
+      <div class="topbar-title">執行秘書面試考核表</div>
+      <div class="topbar-sub">Rotary Club Interview Scorecard</div>
+    </div>
   </div>
-  <div class="topbar-right">
-    <button class="btn" onclick="copyResult()">複製評分摘要</button>
-    <button class="btn primary" onclick="window.print()">列印 PDF</button>
-    <button class="btn danger" onclick="clearAll()">清除</button>
+  <div class="topbar-actions">
+    <button class="tb-btn" onclick="copyResult()">📋 複製摘要</button>
+    <button class="tb-btn" onclick="window.print()">列印 PDF</button>
+    <button class="tb-btn gold" onclick="clearAll()">重新填寫</button>
   </div>
 </div>
 
 <div class="main">
-  <div id="toast" class="copy-toast"></div>
+  <div id="toast" class="toast no-print"></div>
 
-  <div class="card">
-    <div class="card-title">基本資料</div>
-    <div class="info-grid">
-      <div class="field"><label>應試者姓名</label><input id="f-name" placeholder="例：陳素鈴"/></div>
-      <div class="field"><label>面試日期</label><input id="f-date" type="date"/></div>
-      <div class="field"><label>面試官姓名</label><input id="f-iwr" placeholder="例：王大明"/></div>
+  <!-- HERO INFO -->
+  <div class="hero">
+    <div class="hero-badge">&#9670; Rotary Club · Executive Secretary</div>
+    <h1>面試考核評分表</h1>
+    <div class="hero-sub">Interview Assessment · 執行秘書甄選</div>
+    <div class="hero-grid">
+      <div class="hero-field"><label>應試者姓名</label><input id="f-name" placeholder="輸入姓名"/></div>
+      <div class="hero-field"><label>面試日期</label><input id="f-date" type="date"/></div>
+      <div class="hero-field"><label>面試官姓名</label><input id="f-iwr" placeholder="輸入姓名"/></div>
     </div>
   </div>
 
+  <!-- SECTIONS -->
   <div id="secs"></div>
 
-  <div class="card">
-    <div class="card-title">綜合評語</div>
-    <div class="field"><textarea id="overall" placeholder="整體印象、特別優點、主要疑慮..."></textarea></div>
+  <!-- OVERALL -->
+  <div class="overall-card">
+    <h3>綜合評語</h3>
+    <textarea class="note-inp" id="overall" style="min-height:80px;" placeholder="整體印象、特別優點、主要疑慮、錄用建議..."></textarea>
   </div>
 
-  <div class="summary-card">
-    <div class="sum-head">總評</div>
-    <div class="sum-body">
-      <div class="bars" id="bars"></div>
-      <div class="total-row">
-        <div>
-          <div style="font-size:14px;font-weight:600;">加權總分</div>
-          <div id="verdict-text" style="font-size:11px;color:var(--tx3);margin-top:3px;"></div>
-        </div>
-        <div style="display:flex;align-items:center;gap:10px;">
-          <span class="verdict-badge" id="verdict-badge"></span>
-          <span class="total-score" id="total-score">—</span>
-        </div>
+  <!-- SUMMARY -->
+  <div class="summary">
+    <div class="summary-title">考核總評</div>
+    <div class="sum-grid">
+      <div class="sum-score-box">
+        <div class="sum-score-lbl">加權總分</div>
+        <div class="sum-score-val" id="total-score">—</div>
+        <div class="sum-score-sub">滿分 100 分</div>
+      </div>
+      <div class="verdict-box">
+        <div class="sum-score-lbl">評核建議</div>
+        <span class="verdict-pill" id="verdict-pill"></span>
+        <div class="verdict-val" id="verdict-val">—</div>
+        <div class="verdict-rec" id="verdict-rec"></div>
       </div>
     </div>
+    <div class="bars" id="bars"></div>
   </div>
 
   <div class="btn-row no-print">
-    <button class="btn primary" onclick="copyResult()">📋 複製評分摘要（貼到群組）</button>
-    <button class="btn" onclick="window.print()">列印 PDF</button>
+    <button class="btn gold" onclick="copyResult()">📋 複製評分摘要，貼到 Line 群組</button>
+    <button class="btn primary" onclick="window.print()">列印 / 匯出 PDF</button>
     <button class="btn danger" onclick="clearAll()">清除重填</button>
   </div>
 </div>
 
 <script>
 var SECS=[
-  {id:"basic",t:"基本能力",w:20,c:"#7F77DD",qs:[
-    {id:"q1",t:"Q1 自我介紹與求職動機",p:"請在3分鐘內介紹自己，並說明為何想擔任執行秘書。",
-     g:["條理清楚","3分鐘內完成","有行政經驗","對服務組織有興趣"],r:["抱怨前公司","薪資為唯一動機","超過5分鐘"]}]},
-  {id:"event",t:"活動執行",w:20,c:"#1D9E75",qs:[
-    {id:"q2",t:"Q2 300人音樂會規劃",p:"下個月要舉辦300人公益音樂會，請說明規劃方式。",
-     g:["甘特圖/時程表","工作分組","預算控管","緊急應變方案"],r:["到時候再說","無具體分工","未提預算"]}]},
-  {id:"comm",t:"溝通能力",w:20,c:"#378ADD",qs:[
-    {id:"q3",t:"Q3 社長與總幹事意見分歧",p:"若兩人意見不同，你如何處理？",
-     g:["不選邊站","整理資訊供決策","促進溝通"],r:["選邊站","直接表態","迴避問題"]}]},
-  {id:"stress",t:"抗壓能力",w:15,c:"#D85A30",qs:[
-    {id:"q4",t:"Q4 活動前3天講師取消",p:"主講人突然無法出席，你如何應對？",
-     g:["立即通知相關人員","啟動備案","統一對外說法"],r:["不知如何處理","等候指示","未提備案"]}]},
-  {id:"digital",t:"數位能力",w:10,c:"#639922",qs:[
-    {id:"q5",t:"Q5 熟悉工具盤點",p:"請列舉你熟悉的辦公工具。",
-     g:["Word/Excel/PPT","Google Drive","Canva/AI加分"],r:["僅單一工具","不熟雲端"]},
-    {id:"q6",t:"Q6 Excel功能",p:"Excel 你常用哪些功能？",
-     g:["排序/篩選","VLOOKUP/函數","樞紐分析表"],r:["僅會輸入","完全不熟"]}]},
-  {id:"integrity",t:"品德與穩定",w:25,c:"#7F77DD",qs:[
-    {id:"q7",t:"Q7 職務保密考驗",p:"社友要求透露理事會內部討論，你怎麼做？",
-     g:["遵守保密原則","清楚表明立場"],r:["看情況","透露機密","態度模糊"]},
-    {id:"q8",t:"Q8 扶輪社認識",p:"你對扶輪社核心服務有哪些了解？",
-     g:["知道四大服務","了解聯誼功能","正向態度"],r:["完全不了解","態度消極"]},
-    {id:"q9",t:"★ Q9 犯錯補救（關鍵）",p:"請分享一件工作上犯錯後如何補救的真實經驗。",
-     g:["承擔責任","具體改善行動","建立防錯機制"],r:["我沒犯過錯","歸咎他人","無具體事例"]}]}
+  {id:"basic",t:"基本能力",w:20,c:"#B8962E",qs:[
+    {id:"q1",t:"自我介紹與求職動機",
+     p:"請在3分鐘內介紹自己，並說明為何想擔任執行秘書。考核重點：條理性、時間掌控、過往行政經驗、服務動機。",
+     g:["條理清楚流暢","3分鐘內完成","具體說明行政經驗","對服務組織有真誠興趣","能說明職涯脈絡"],
+     r:["抱怨前公司","薪資為唯一動機","超過5分鐘仍未結束","邏輯跳躍混亂"]}
+  ]},
+  {id:"event",t:"活動執行",w:20,c:"#0F6E56",qs:[
+    {id:"q2",t:"300人公益音樂會規劃",
+     p:"假設下個月要舉辦300人的公益音樂會，你會如何規劃？請說明具體步驟與分工方式。",
+     g:["提出甘特圖或時程表概念","明確工作分組","有預算控管意識","提到報名系統","規劃緊急應變方案","考量場地與貴賓接待"],
+     r:["「到時候再說」","無具體分工","未提預算控管","未考量緊急狀況","計劃過於籠統"]}
+  ]},
+  {id:"comm",t:"溝通能力",w:20,c:"#185FA5",qs:[
+    {id:"q3",t:"社長與總幹事意見分歧處理",
+     p:"若社長與總幹事對某項決策意見不同，你身為執行秘書應如何處理？",
+     g:["不選邊站保持中立","整理雙方意見供決策參考","主動促進溝通","成熟處理不激化矛盾","提出具體中立方案"],
+     r:["明顯選邊站","直接表態支持某方","迴避問題不作為","製造派系","說「看上面的決定」"]}
+  ]},
+  {id:"stress",t:"抗壓能力",w:15,c:"#993C1D",qs:[
+    {id:"q4",t:"活動前3天講師臨時取消",
+     p:"活動前三天，主講人突然因故無法出席，你如何在最短時間內應對？",
+     g:["立即通知主辦與相關人員","啟動備案名單","評估延期可行性","統一對外說法","保持冷靜主動"],
+     r:["表示不知如何處理","等候上級指示才行動","未提任何備案","驚慌失措反應","推卸責任"]}
+  ]},
+  {id:"time",t:"時間管理",w:10,c:"#854F0B",qs:[
+    {id:"q5",t:"同日多任務優先排序",
+     p:"同一天你有：例會資料截止、社長要求提供簡報、社友名冊需更新，晚上還有正式活動。你如何安排？",
+     g:["依重要性與緊急性排序","時間區塊管理概念","提前準備習慣","主動與社長確認優先順序","有彈性應變能力"],
+     r:["無排序概念全部平行處理","未意識到截止時間壓力","完全依賴他人決定","過於被動等待指示"]}
+  ]},
+  {id:"digital",t:"數位能力",w:10,c:"#3B6D11",qs:[
+    {id:"q6",t:"辦公工具熟悉程度",
+     p:"請列舉你熟悉的辦公與協作工具，並說明在實際工作中的應用情境。",
+     g:["Word/Excel/PowerPoint熟練","Google Drive/雲端協作","Line群組管理有策略","Canva或設計工具","ChatGPT等AI工具（加分）","Zoom/Meet線上會議"],
+     r:["僅熟悉單一基礎工具","完全不熟悉雲端協作","無法舉出具體使用情境"]},
+    {id:"q7",t:"Excel 具體功能應用",
+     p:"Excel 你常用哪些功能？請舉一個實際工作中用 Excel 解決問題的例子。",
+     g:["排序篩選基本功能","VLOOKUP或INDEX/MATCH","樞紐分析表","條件格式化","能舉出實際應用案例"],
+     r:["僅會輸入資料","完全不熟Excel","無法舉例說明","說「我用Google試算表」卻不懂函數"]}
+  ]},
+  {id:"integrity",t:"品德與穩定",w:25,c:"#534AB7",qs:[
+    {id:"q8",t:"職務保密原則（關鍵考驗）",
+     p:"某位資深社友要求你透露上次理事會的內部討論內容，理由是「他也是老社友，應該要知道」，你如何回應？",
+     g:["明確遵守職務保密原則","態度堅定但不失禮","婉轉說明無法透露的原因","提供正式資訊管道代替","不因對方資歷而妥協"],
+     r:["「看情況」含糊回答","以為透露沒關係","因對方施壓而動搖","態度模糊不清楚","說「我回去問問看」"]},
+    {id:"q9",t:"扶輪社認識程度",
+     p:"你對扶輪社的了解有哪些？為什麼想在服務性社團工作而不是一般企業？",
+     g:["知道四大服務宗旨","了解聯誼與職業交流功能","理解扶輪文化與精神","有自我進修認識的意願","回答真誠不流於表面"],
+     r:["完全不了解就來應徵","誤解扶輪社性質","態度消極應付","回答過於制式背稿感強"]},
+    {id:"q10",t:"服務精神認同",
+     p:"你認為「服務工作」與「一般職場工作」最大的不同是什麼？你如何看待這份工作？",
+     g:["理解服務精神的核心","以成就他人為出發點","認同扶輪價值觀","有長期投入的態度","回答有深度有個人觀點"],
+     r:["認為沒有差異","純粹以薪資收入衡量","回答空洞無個人觀點","表現出只是過渡性工作"]},
+    {id:"q11",t:"★ 犯錯補救經驗（最關鍵）",
+     p:"請分享一件你在工作或生活中犯了錯，後來如何補救並從中改進的真實經驗。",
+     g:["誠實坦承犯錯","具體說明犯錯內容","主動採取補救行動","建立具體防錯機制","展現成長學習能力","態度成熟負責"],
+     r:["「我沒有犯過什麼大錯」","完全歸咎他人或環境","補救方式模糊不具體","無法舉出真實案例","態度防衛性強"]}
+  ]}
 ];
-var SL=["","需改進","稍不足","尚可","良好","優秀"];
+
+var SL=["","需改進（1）","稍不足（2）","尚可（3）","良好（4）","優秀（5）"];
 var sc={},fl={};
 
 function init(){
-  SECS.forEach(function(s){sc[s.id]={};fl[s.id]={};s.qs.forEach(function(q){sc[s.id][q.id]=0;fl[s.id][q.id]=[];});});
+  SECS.forEach(function(s){
+    sc[s.id]={};fl[s.id]={};
+    s.qs.forEach(function(q){sc[s.id][q.id]=0;fl[s.id][q.id]=[];});
+  });
 }
 
 function build(){
   var wrap=document.getElementById("secs");wrap.innerHTML="";
   SECS.forEach(function(sec,si){
-    var div=document.createElement("div");div.className="q-sec";div.id="qs-"+sec.id;
-    var qs=sec.qs.map(function(q){
-      var gs=q.g.map(function(f){return'<span class="flag g" onclick="tFlag(this,\''+sec.id+'\',\''+q.id+'\',\''+f.replace(/'/g,"\\'")+'\')" data-f="'+f.replace(/"/g,"&quot;")+'">'+f+'</span>';}).join("");
-      var rs=q.r.map(function(f){return'<span class="flag r" onclick="tFlag(this,\''+sec.id+'\',\''+q.id+'\',\''+f.replace(/'/g,"\\'")+'\')" data-f="'+f.replace(/"/g,"&quot;")+'">'+f+'</span>';}).join("");
-      var stars=[1,2,3,4,5].map(function(i){return'<span class="star" data-v="'+i+'" onclick="setStar(\''+sec.id+'\',\''+q.id+'\','+i+')">★</span>';}).join("");
-      return'<div class="q-block"><div class="q-label">'+q.t+'</div><div class="q-prompt">'+q.p+'</div>'+
-        '<div class="stars" id="st-'+q.id+'">'+stars+'<span class="slbl" id="sl-'+q.id+'">尚未評分</span></div>'+
-        '<div class="flbl">正面指標</div><div class="flags">'+gs+'</div>'+
-        '<div class="flbl" style="margin-top:4px;">危險訊號</div><div class="flags">'+rs+'</div>'+
-        '<textarea class="note-inp" id="qn-'+q.id+'" placeholder="備註..." oninput="updateTotal()"></textarea></div>';
+    var div=document.createElement("div");div.className="sec";div.id="sec-"+sec.id;
+    var qs=sec.qs.map(function(q,qi){
+      var gs=q.g.map(function(f){
+        return'<span class="flag g" onclick="tFlag(this,\''+sec.id+'\',\''+q.id+'\',\''+f.replace(/'/g,"\\'").replace(/\"/g,"&quot;")+'\')" data-f="'+f.replace(/"/g,"&quot;")+'">'+f+'</span>';
+      }).join("");
+      var rs=q.r.map(function(f){
+        return'<span class="flag r" onclick="tFlag(this,\''+sec.id+'\',\''+q.id+'\',\''+f.replace(/'/g,"\\'").replace(/\"/g,"&quot;")+'\')" data-f="'+f.replace(/"/g,"&quot;")+'">'+f+'</span>';
+      }).join("");
+      var stars=[1,2,3,4,5].map(function(i){
+        return'<span class="star" data-v="'+i+'" onclick="setStar(\''+sec.id+'\',\''+q.id+'\','+i+')">★</span>';
+      }).join("");
+      return'<div class="q-block">'+
+        '<div class="q-num">Question '+(qi+1)+'</div>'+
+        '<div class="q-title">'+q.t+'</div>'+
+        '<div class="q-prompt">'+q.p+'</div>'+
+        '<div class="star-row" id="st-'+q.id+'">'+stars+'<span class="star-lbl" id="sl-'+q.id+'">尚未評分</span></div>'+
+        '<div class="star-bar"><div class="star-bar-fill" id="sbf-'+q.id+'" style="width:0%;"></div></div>'+
+        '<div class="flag-section"><div class="flag-lbl g">正面指標（勾選出現的）</div><div class="flags">'+gs+'</div></div>'+
+        '<div class="flag-section"><div class="flag-lbl r">危險訊號（勾選出現的）</div><div class="flags">'+rs+'</div></div>'+
+        '<textarea class="note-inp" id="qn-'+q.id+'" placeholder="備註觀察、原話記錄..." oninput="updateTotal()"></textarea>'+
+        '</div>';
     }).join("");
-    div.innerHTML='<div class="q-sec-head" onclick="this.parentElement.classList.toggle(\'col\')">'+
-      '<div class="q-sec-title"><span class="sec-num">'+(si+1)+'</span><span>'+sec.t+'</span><span class="wpill">'+sec.w+'%</span></div>'+
-      '<div style="display:flex;align-items:center;gap:8px;"><span class="sec-avg" id="sa-'+sec.id+'">—</span><span class="chevron">▾</span></div></div>'+
-      '<div class="q-body">'+qs+'</div>';
+    div.innerHTML=
+      '<div class="sec-head" onclick="this.parentElement.classList.toggle(\'col\')">'+
+        '<div class="sec-head-l">'+
+          '<span class="sec-idx">'+(si+1)+'</span>'+
+          '<span class="sec-name">'+sec.t+'</span>'+
+          '<span class="sec-weight">比重 '+sec.w+'%</span>'+
+        '</div>'+
+        '<div style="display:flex;align-items:center;gap:10px;">'+
+          '<span class="sec-avg" id="sa-'+sec.id+'">—</span>'+
+          '<span class="chevron">▾</span>'+
+        '</div>'+
+      '</div>'+
+      '<div class="sec-body">'+qs+'</div>';
     wrap.appendChild(div);
   });
   buildBars();updateTotal();
@@ -188,6 +334,8 @@ function setStar(sid,qid,val){
   sc[sid][qid]=val;
   document.querySelectorAll("#st-"+qid+" .star").forEach(function(s){s.classList.toggle("on",parseInt(s.dataset.v)<=val);});
   document.getElementById("sl-"+qid).textContent=SL[val];
+  var sbf=document.getElementById("sbf-"+qid);
+  if(sbf)sbf.style.width=(val/5*100)+"%";
   updateSecAvg(sid);updateTotal();
 }
 
@@ -197,44 +345,58 @@ function tFlag(el,sid,qid,f){
   i>-1?arr.splice(i,1):arr.push(f);
 }
 
-function updateSecAvg(sid){
+function secAvg(sid){
   var sec=SECS.find(function(s){return s.id===sid;});
   var vals=sec.qs.map(function(q){return sc[sid][q.id]||0;}).filter(function(v){return v>0;});
-  var avg=vals.length?vals.reduce(function(a,b){return a+b;},0)/vals.length:0;
+  return vals.length?vals.reduce(function(a,b){return a+b;},0)/vals.length:0;
+}
+
+function updateSecAvg(sid){
+  var avg=secAvg(sid);
   var el=document.getElementById("sa-"+sid);
-  if(avg>0){el.textContent=avg.toFixed(1);el.style.color=avg>=4?"#27500A":avg>=3?"#633806":"#791F1F";}
-  else{el.textContent="—";el.style.color="";}
+  if(avg>0){
+    el.textContent=avg.toFixed(1);
+    el.style.color=avg>=4?"#2D6A2D":avg>=3?"#8A5A00":"#9B2C2C";
+  }else{el.textContent="—";el.style.color="";}
   var bar=document.getElementById("bar-"+sid);
   if(bar)bar.style.width=Math.round(avg/5*100)+"%";
   var bv=document.getElementById("bv-"+sid);
-  if(bv)bv.textContent=avg>0?avg.toFixed(1):"—";
+  if(bv){bv.textContent=avg>0?avg.toFixed(1):"—";}
 }
 
 function buildBars(){
   document.getElementById("bars").innerHTML=SECS.map(function(s){
-    return'<div class="bar-row"><span class="bar-name">'+s.t+'</span>'+
+    return'<div class="bar-row">'+
+      '<span class="bar-name">'+s.t+'</span>'+
       '<div class="bar-track"><div class="bar-fill" id="bar-'+s.id+'" style="width:0%;background:'+s.c+';"></div></div>'+
-      '<span class="bar-val" id="bv-'+s.id+'" style="color:'+s.c+';">—</span></div>';
+      '<span class="bar-val" id="bv-'+s.id+'" style="color:'+s.c+';">—</span>'+
+    '</div>';
   }).join("");
 }
 
 function updateTotal(){
   var t=0,any=false;
   SECS.forEach(function(s){
-    var vals=s.qs.map(function(q){return sc[s.id][q.id]||0;}).filter(function(v){return v>0;});
-    if(vals.length){any=true;var avg=vals.reduce(function(a,b){return a+b;},0)/vals.length;t+=(avg/5*100)*(s.w/100);}
+    var avg=secAvg(s.id);
+    if(avg>0){any=true;t+=(avg/5*100)*(s.w/100);}
   });
   var n=any?Math.round(t):null;
   document.getElementById("total-score").textContent=n||"—";
-  var badge=document.getElementById("verdict-badge");
-  var txt=document.getElementById("verdict-text");
-  if(!n){badge.textContent="";txt.textContent="";return;}
-  var v=n>=90?{t:"強烈推薦錄用",c:"#27500A",bg:"#EAF3DE",r:"可獨當一面，值得長期培養"}:
-         n>=80?{t:"建議錄用",c:"#085041",bg:"#E1F5EE",r:"3個月內可上手，潛力佳"}:
-         n>=70?{t:"需人帶領",c:"#633806",bg:"#FAEEDA",r:"適合助理型角色，需資深人員帶領"}:
-               {t:"不建議錄用",c:"#791F1F",bg:"#FCEBEB",r:"核心能力不足，建議審慎考量"};
-  badge.textContent=v.t;badge.style.background=v.bg;badge.style.color=v.c;
-  txt.textContent=v.r;
+  var pill=document.getElementById("verdict-pill");
+  var val=document.getElementById("verdict-val");
+  var rec=document.getElementById("verdict-rec");
+  if(!n){pill.textContent="";val.textContent="—";rec.textContent="";return;}
+  var v;
+  if(n>=90)v={t:"強烈推薦錄用",bg:"#2D6A2D",r:"可獨當一面，適合長期培養為核心幕僚"};
+  else if(n>=80)v={t:"建議錄用",bg:"#0F6E56",r:"3個月內可上手，具備基本勝任能力"};
+  else if(n>=70)v={t:"需人帶領",bg:"#854F0B",r:"適合助理型角色，需資深人員協助帶領"};
+  else v={t:"不建議錄用",bg:"#9B2C2C",r:"核心能力不足，建議重新評估人選"};
+  pill.textContent=v.t;
+  pill.style.background=v.bg;
+  pill.style.color="#fff";
+  val.textContent=n+"分";
+  val.style.color=v.bg;
+  rec.textContent=v.r;
 }
 
 function copyResult(){
@@ -242,36 +404,59 @@ function copyResult(){
   var date=document.getElementById("f-date").value||"（未填）";
   var iwr=document.getElementById("f-iwr").value||"（未填）";
   var overall=document.getElementById("overall").value||"（無）";
+  var lines=["━━━━━━━━━━━━━━━━━━━━━━","🔵 扶輪社執行秘書面試考核結果","━━━━━━━━━━━━━━━━━━━━━━",
+    "應試者："+name,"面試日期："+date,"面試官："+iwr,""];
+
   var t=0,any=false;
-  var lines=["【扶輪社執行秘書面試考核結果】","應試者："+name+" ｜ 日期："+date+" ｜ 面試官："+iwr,""];
   SECS.forEach(function(s){
-    var vals=s.qs.map(function(q){return sc[s.id][q.id]||0;}).filter(function(v){return v>0;});
-    var avg=vals.length?vals.reduce(function(a,b){return a+b;},0)/vals.length:0;
+    var avg=secAvg(s.id);
     if(avg>0){any=true;t+=(avg/5*100)*(s.w/100);}
-    lines.push("▸ "+s.t+"("+s.w+"%)："+(avg>0?avg.toFixed(1)+"/5":"未評"));
+    var stars="★".repeat(Math.round(avg))+"☆".repeat(5-Math.round(avg));
+    lines.push("【"+s.t+"】（"+s.w+"%）");
+    lines.push(stars+" "+(avg>0?avg.toFixed(1)+"/5":"尚未評分"));
+
+    s.qs.forEach(function(q){
+      var v=sc[s.id][q.id]||0;
+      var goodOn=fl[s.id][q.id].filter(function(f){return q.g.indexOf(f)>-1;});
+      var badOn=fl[s.id][q.id].filter(function(f){return q.r.indexOf(f)>-1;});
+      if(v>0||goodOn.length||badOn.length){
+        lines.push("  "+q.t+"："+(v>0?"★".repeat(v)+"☆".repeat(5-v)+" "+SL[v]:"未評"));
+        if(goodOn.length)lines.push("  ✅ "+goodOn.join("、"));
+        if(badOn.length)lines.push("  ⚠️ "+badOn.join("、"));
+        var note=document.getElementById("qn-"+q.id)?document.getElementById("qn-"+q.id).value:"";
+        if(note)lines.push("  📝 "+note);
+      }
+    });
+    lines.push("");
   });
+
   var total=any?Math.round(t):null;
+  var vt=!total?"未完成":total>=90?"強烈推薦錄用":total>=80?"建議錄用":total>=70?"需人帶領":"不建議錄用";
+  lines.push("━━━━━━━━━━━━━━━━━━━━━━");
+  lines.push("加權總分："+(total||"—")+" / 100");
+  lines.push("評核建議："+vt);
   lines.push("");
-  lines.push("加權總分："+(total||"未完成")+"/100");
-  if(total){
-    var vt=total>=90?"強烈推薦錄用":total>=80?"建議錄用":total>=70?"需人帶領":"不建議錄用";
-    lines.push("評核建議："+vt);
-  }
-  lines.push("");lines.push("綜合評語："+overall);
+  lines.push("綜合評語：");
+  lines.push(overall);
+  lines.push("━━━━━━━━━━━━━━━━━━━━━━");
+
   var text=lines.join("\n");
   if(navigator.clipboard){
-    navigator.clipboard.writeText(text).then(function(){showToast("✓ 已複製！直接貼到 Line 群組即可分享評分結果。");}).catch(function(){fallbackCopy(text);});
-  }else{fallbackCopy(text);}
+    navigator.clipboard.writeText(text).then(function(){
+      showToast("✅ 已複製完整評分摘要！直接貼到 Line 或 Email 即可分享。");
+    }).catch(function(){fallback(text);});
+  }else{fallback(text);}
 }
 
-function fallbackCopy(text){
-  var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand("copy");document.body.removeChild(ta);
-  showToast("✓ 已複製！直接貼到 Line 群組即可分享評分結果。");
+function fallback(text){
+  var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();document.execCommand("copy");document.body.removeChild(ta);
+  showToast("✅ 已複製完整評分摘要！直接貼到 Line 或 Email 即可分享。");
 }
 
 function showToast(msg){
   var t=document.getElementById("toast");t.textContent=msg;t.style.display="block";
-  setTimeout(function(){t.style.display="none";},4000);
+  setTimeout(function(){t.style.display="none";},5000);
 }
 
 function clearAll(){
@@ -281,14 +466,19 @@ function clearAll(){
   document.getElementById("f-date").value=new Date().toISOString().split("T")[0];
   document.getElementById("f-iwr").value="";
   document.getElementById("overall").value="";
-  SECS.forEach(function(s){s.qs.forEach(function(q){
-    document.querySelectorAll("#st-"+q.id+" .star").forEach(function(st){st.classList.remove("on");});
-    document.getElementById("sl-"+q.id).textContent="尚未評分";
-    document.getElementById("qn-"+q.id).value="";
-    document.querySelectorAll("[data-f]").forEach(function(el){el.classList.remove("on");});
-  });});
-  buildBars();updateTotal();
-  SECS.forEach(function(s){document.getElementById("sa-"+s.id).textContent="—";});
+  SECS.forEach(function(s){
+    s.qs.forEach(function(q){
+      document.querySelectorAll("#st-"+q.id+" .star").forEach(function(st){st.classList.remove("on");});
+      var sl=document.getElementById("sl-"+q.id);if(sl)sl.textContent="尚未評分";
+      var sbf=document.getElementById("sbf-"+q.id);if(sbf)sbf.style.width="0%";
+      var qn=document.getElementById("qn-"+q.id);if(qn)qn.value="";
+      document.querySelectorAll("[data-f]").forEach(function(el){el.classList.remove("on");});
+    });
+    var sa=document.getElementById("sa-"+s.id);if(sa){sa.textContent="—";sa.style.color="";}
+    var bar=document.getElementById("bar-"+s.id);if(bar)bar.style.width="0%";
+    var bv=document.getElementById("bv-"+s.id);if(bv)bv.textContent="—";
+  });
+  updateTotal();
 }
 
 init();build();
