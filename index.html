@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>扶輪社執行秘書面試考核表</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{--pu:#534AB7;--puL:#EEEDFE;--puD:#3C3489;--gn:#27500A;--gnL:#EAF3DE;--am:#633806;--amL:#FAEEDA;--rd:#791F1F;--rdL:#FCEBEB;--tl:#085041;--tlL:#E1F5EE;--bg:#FAFAF8;--sur:#fff;--bd:#E0DED8;--tx:#1A1A18;--tx2:#5A5A56;--tx3:#9A9A96;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang TC','Noto Sans TC',sans-serif;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.5;}
+.topbar{background:var(--sur);border-bottom:1px solid var(--bd);padding:0 20px;height:50px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;}
+.logo{width:30px;height:30px;background:var(--pu);border-radius:7px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700;flex-shrink:0;}
+.topbar h1{font-size:15px;font-weight:600;margin-left:10px;}
+.topbar-right{display:flex;gap:8px;}
+.main{max-width:740px;margin:0 auto;padding:20px 16px 40px;}
+.card{background:var(--sur);border:1px solid var(--bd);border-radius:10px;padding:16px 18px;margin-bottom:14px;}
+.card-title{font-size:11px;font-weight:600;color:var(--tx2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;}
+.info-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+.field label{display:block;font-size:11px;color:var(--tx3);margin-bottom:4px;text-transform:uppercase;letter-spacing:.04em;}
+.field input,.field textarea{width:100%;background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:7px 10px;font-size:13px;color:var(--tx);font-family:inherit;outline:none;transition:border .15s;}
+.field input:focus,.field textarea:focus{border-color:#AFA9EC;}
+.field textarea{resize:none;min-height:60px;}
+.q-sec{background:var(--sur);border:1px solid var(--bd);border-radius:10px;margin-bottom:10px;overflow:hidden;}
+.q-sec-head{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--bg);cursor:pointer;user-select:none;}
+.q-sec-head:hover{background:#EEECEA;}
+.q-sec-title{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;}
+.sec-num{width:22px;height:22px;border-radius:5px;background:var(--puL);color:var(--puD);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;}
+.wpill{font-size:10px;background:var(--sur);border:1px solid var(--bd);border-radius:20px;padding:2px 7px;color:var(--tx2);font-weight:400;}
+.sec-avg{font-size:12px;font-weight:600;color:var(--tx3);}
+.q-body{padding:14px;display:flex;flex-direction:column;gap:14px;}
+.q-sec.col .q-body{display:none;}
+.chevron{font-size:13px;color:var(--tx3);transition:transform .2s;}
+.q-sec.col .chevron{transform:rotate(-90deg);}
+.q-block{padding-bottom:12px;border-bottom:1px solid #F0F0EA;}
+.q-block:last-child{border-bottom:none;padding-bottom:0;}
+.q-label{font-size:12px;font-weight:600;margin-bottom:5px;}
+.q-prompt{font-size:11px;color:var(--tx2);background:var(--bg);padding:7px 10px;border-radius:6px;margin-bottom:8px;line-height:1.6;}
+.stars{display:flex;align-items:center;gap:4px;margin-bottom:8px;}
+.star{font-size:22px;cursor:pointer;color:#DDD;line-height:1;transition:color .1s;}
+.star.on{color:#EF9F27;}
+.slbl{font-size:11px;color:var(--tx3);margin-left:5px;}
+.flbl{font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;}
+.flags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px;}
+.flag{font-size:10px;padding:3px 9px;border-radius:20px;cursor:pointer;border:1px solid;transition:all .12s;user-select:none;}
+.flag.g{background:var(--gnL);color:var(--gn);border-color:#97C459;}
+.flag.g.on{background:#97C459;color:#173404;}
+.flag.r{background:var(--rdL);color:var(--rd);border-color:#F09595;}
+.flag.r.on{background:#F09595;color:#501313;}
+.note-inp{width:100%;font-size:11px;min-height:40px;resize:none;background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:6px 8px;color:var(--tx);font-family:inherit;outline:none;margin-top:6px;}
+.note-inp:focus{border-color:#AFA9EC;}
+.summary-card{background:var(--sur);border:1px solid var(--bd);border-radius:10px;overflow:hidden;margin-top:6px;}
+.sum-head{padding:12px 16px;background:var(--bg);font-size:12px;font-weight:600;color:var(--tx2);text-transform:uppercase;letter-spacing:.05em;}
+.sum-body{padding:14px 16px;display:flex;flex-direction:column;gap:12px;}
+.bars{display:flex;flex-direction:column;gap:9px;}
+.bar-row{display:flex;align-items:center;gap:10px;}
+.bar-name{font-size:12px;color:var(--tx2);width:78px;flex-shrink:0;}
+.bar-track{flex:1;height:7px;background:var(--bg);border-radius:4px;border:1px solid var(--bd);overflow:hidden;}
+.bar-fill{height:100%;border-radius:4px;transition:width .4s;}
+.bar-val{font-size:12px;font-weight:600;width:32px;text-align:right;flex-shrink:0;}
+.total-row{display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--bd);}
+.total-score{font-size:32px;font-weight:800;color:var(--pu);}
+.verdict-badge{font-size:12px;padding:4px 12px;border-radius:20px;font-weight:600;}
+.btn{padding:7px 14px;border-radius:6px;border:1px solid var(--bd);background:var(--sur);color:var(--tx);font-size:12px;font-weight:500;cursor:pointer;font-family:inherit;transition:all .15s;}
+.btn:hover{background:var(--bg);}
+.btn.primary{background:var(--puL);color:var(--puD);border-color:#AFA9EC;}
+.btn.primary:hover{background:#CECBF6;}
+.btn.danger{background:var(--rdL);color:var(--rd);border-color:#F09595;}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;}
+.copy-toast{display:none;background:var(--gnL);color:var(--gn);border:1px solid #97C459;border-radius:8px;padding:10px 14px;font-size:12px;margin-bottom:10px;line-height:1.6;}
+@media(max-width:540px){.info-grid{grid-template-columns:1fr 1fr;}}
+@media print{.topbar,.btn-row,.no-print{display:none!important;}.q-sec.col .q-body{display:flex!important;}body{background:#fff;}.main{padding:0;max-width:100%;}}
+</style>
+</head>
+<body>
+<div class="topbar no-print">
+  <div style="display:flex;align-items:center;">
+    <div class="logo">扶</div>
+    <h1 style="margin-left:10px;">執行秘書面試考核表</h1>
+  </div>
+  <div class="topbar-right">
+    <button class="btn" onclick="copyResult()">複製評分摘要</button>
+    <button class="btn primary" onclick="window.print()">列印 PDF</button>
+    <button class="btn danger" onclick="clearAll()">清除</button>
+  </div>
+</div>
+
+<div class="main">
+  <div id="toast" class="copy-toast"></div>
+
+  <div class="card">
+    <div class="card-title">基本資料</div>
+    <div class="info-grid">
+      <div class="field"><label>應試者姓名</label><input id="f-name" placeholder="例：陳素鈴"/></div>
+      <div class="field"><label>面試日期</label><input id="f-date" type="date"/></div>
+      <div class="field"><label>面試官姓名</label><input id="f-iwr" placeholder="例：王大明"/></div>
+    </div>
+  </div>
+
+  <div id="secs"></div>
+
+  <div class="card">
+    <div class="card-title">綜合評語</div>
+    <div class="field"><textarea id="overall" placeholder="整體印象、特別優點、主要疑慮..."></textarea></div>
+  </div>
+
+  <div class="summary-card">
+    <div class="sum-head">總評</div>
+    <div class="sum-body">
+      <div class="bars" id="bars"></div>
+      <div class="total-row">
+        <div>
+          <div style="font-size:14px;font-weight:600;">加權總分</div>
+          <div id="verdict-text" style="font-size:11px;color:var(--tx3);margin-top:3px;"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="verdict-badge" id="verdict-badge"></span>
+          <span class="total-score" id="total-score">—</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="btn-row no-print">
+    <button class="btn primary" onclick="copyResult()">📋 複製評分摘要（貼到群組）</button>
+    <button class="btn" onclick="window.print()">列印 PDF</button>
+    <button class="btn danger" onclick="clearAll()">清除重填</button>
+  </div>
+</div>
+
+<script>
+var SECS=[
+  {id:"basic",t:"基本能力",w:20,c:"#7F77DD",qs:[
+    {id:"q1",t:"Q1 自我介紹與求職動機",p:"請在3分鐘內介紹自己，並說明為何想擔任執行秘書。",
+     g:["條理清楚","3分鐘內完成","有行政經驗","對服務組織有興趣"],r:["抱怨前公司","薪資為唯一動機","超過5分鐘"]}]},
+  {id:"event",t:"活動執行",w:20,c:"#1D9E75",qs:[
+    {id:"q2",t:"Q2 300人音樂會規劃",p:"下個月要舉辦300人公益音樂會，請說明規劃方式。",
+     g:["甘特圖/時程表","工作分組","預算控管","緊急應變方案"],r:["到時候再說","無具體分工","未提預算"]}]},
+  {id:"comm",t:"溝通能力",w:20,c:"#378ADD",qs:[
+    {id:"q3",t:"Q3 社長與總幹事意見分歧",p:"若兩人意見不同，你如何處理？",
+     g:["不選邊站","整理資訊供決策","促進溝通"],r:["選邊站","直接表態","迴避問題"]}]},
+  {id:"stress",t:"抗壓能力",w:15,c:"#D85A30",qs:[
+    {id:"q4",t:"Q4 活動前3天講師取消",p:"主講人突然無法出席，你如何應對？",
+     g:["立即通知相關人員","啟動備案","統一對外說法"],r:["不知如何處理","等候指示","未提備案"]}]},
+  {id:"digital",t:"數位能力",w:10,c:"#639922",qs:[
+    {id:"q5",t:"Q5 熟悉工具盤點",p:"請列舉你熟悉的辦公工具。",
+     g:["Word/Excel/PPT","Google Drive","Canva/AI加分"],r:["僅單一工具","不熟雲端"]},
+    {id:"q6",t:"Q6 Excel功能",p:"Excel 你常用哪些功能？",
+     g:["排序/篩選","VLOOKUP/函數","樞紐分析表"],r:["僅會輸入","完全不熟"]}]},
+  {id:"integrity",t:"品德與穩定",w:25,c:"#7F77DD",qs:[
+    {id:"q7",t:"Q7 職務保密考驗",p:"社友要求透露理事會內部討論，你怎麼做？",
+     g:["遵守保密原則","清楚表明立場"],r:["看情況","透露機密","態度模糊"]},
+    {id:"q8",t:"Q8 扶輪社認識",p:"你對扶輪社核心服務有哪些了解？",
+     g:["知道四大服務","了解聯誼功能","正向態度"],r:["完全不了解","態度消極"]},
+    {id:"q9",t:"★ Q9 犯錯補救（關鍵）",p:"請分享一件工作上犯錯後如何補救的真實經驗。",
+     g:["承擔責任","具體改善行動","建立防錯機制"],r:["我沒犯過錯","歸咎他人","無具體事例"]}]}
+];
+var SL=["","需改進","稍不足","尚可","良好","優秀"];
+var sc={},fl={};
+
+function init(){
+  SECS.forEach(function(s){sc[s.id]={};fl[s.id]={};s.qs.forEach(function(q){sc[s.id][q.id]=0;fl[s.id][q.id]=[];});});
+}
+
+function build(){
+  var wrap=document.getElementById("secs");wrap.innerHTML="";
+  SECS.forEach(function(sec,si){
+    var div=document.createElement("div");div.className="q-sec";div.id="qs-"+sec.id;
+    var qs=sec.qs.map(function(q){
+      var gs=q.g.map(function(f){return'<span class="flag g" onclick="tFlag(this,\''+sec.id+'\',\''+q.id+'\',\''+f.replace(/'/g,"\\'")+'\')" data-f="'+f.replace(/"/g,"&quot;")+'">'+f+'</span>';}).join("");
+      var rs=q.r.map(function(f){return'<span class="flag r" onclick="tFlag(this,\''+sec.id+'\',\''+q.id+'\',\''+f.replace(/'/g,"\\'")+'\')" data-f="'+f.replace(/"/g,"&quot;")+'">'+f+'</span>';}).join("");
+      var stars=[1,2,3,4,5].map(function(i){return'<span class="star" data-v="'+i+'" onclick="setStar(\''+sec.id+'\',\''+q.id+'\','+i+')">★</span>';}).join("");
+      return'<div class="q-block"><div class="q-label">'+q.t+'</div><div class="q-prompt">'+q.p+'</div>'+
+        '<div class="stars" id="st-'+q.id+'">'+stars+'<span class="slbl" id="sl-'+q.id+'">尚未評分</span></div>'+
+        '<div class="flbl">正面指標</div><div class="flags">'+gs+'</div>'+
+        '<div class="flbl" style="margin-top:4px;">危險訊號</div><div class="flags">'+rs+'</div>'+
+        '<textarea class="note-inp" id="qn-'+q.id+'" placeholder="備註..." oninput="updateTotal()"></textarea></div>';
+    }).join("");
+    div.innerHTML='<div class="q-sec-head" onclick="this.parentElement.classList.toggle(\'col\')">'+
+      '<div class="q-sec-title"><span class="sec-num">'+(si+1)+'</span><span>'+sec.t+'</span><span class="wpill">'+sec.w+'%</span></div>'+
+      '<div style="display:flex;align-items:center;gap:8px;"><span class="sec-avg" id="sa-'+sec.id+'">—</span><span class="chevron">▾</span></div></div>'+
+      '<div class="q-body">'+qs+'</div>';
+    wrap.appendChild(div);
+  });
+  buildBars();updateTotal();
+}
+
+function setStar(sid,qid,val){
+  sc[sid][qid]=val;
+  document.querySelectorAll("#st-"+qid+" .star").forEach(function(s){s.classList.toggle("on",parseInt(s.dataset.v)<=val);});
+  document.getElementById("sl-"+qid).textContent=SL[val];
+  updateSecAvg(sid);updateTotal();
+}
+
+function tFlag(el,sid,qid,f){
+  el.classList.toggle("on");
+  var arr=fl[sid][qid],i=arr.indexOf(f);
+  i>-1?arr.splice(i,1):arr.push(f);
+}
+
+function updateSecAvg(sid){
+  var sec=SECS.find(function(s){return s.id===sid;});
+  var vals=sec.qs.map(function(q){return sc[sid][q.id]||0;}).filter(function(v){return v>0;});
+  var avg=vals.length?vals.reduce(function(a,b){return a+b;},0)/vals.length:0;
+  var el=document.getElementById("sa-"+sid);
+  if(avg>0){el.textContent=avg.toFixed(1);el.style.color=avg>=4?"#27500A":avg>=3?"#633806":"#791F1F";}
+  else{el.textContent="—";el.style.color="";}
+  var bar=document.getElementById("bar-"+sid);
+  if(bar)bar.style.width=Math.round(avg/5*100)+"%";
+  var bv=document.getElementById("bv-"+sid);
+  if(bv)bv.textContent=avg>0?avg.toFixed(1):"—";
+}
+
+function buildBars(){
+  document.getElementById("bars").innerHTML=SECS.map(function(s){
+    return'<div class="bar-row"><span class="bar-name">'+s.t+'</span>'+
+      '<div class="bar-track"><div class="bar-fill" id="bar-'+s.id+'" style="width:0%;background:'+s.c+';"></div></div>'+
+      '<span class="bar-val" id="bv-'+s.id+'" style="color:'+s.c+';">—</span></div>';
+  }).join("");
+}
+
+function updateTotal(){
+  var t=0,any=false;
+  SECS.forEach(function(s){
+    var vals=s.qs.map(function(q){return sc[s.id][q.id]||0;}).filter(function(v){return v>0;});
+    if(vals.length){any=true;var avg=vals.reduce(function(a,b){return a+b;},0)/vals.length;t+=(avg/5*100)*(s.w/100);}
+  });
+  var n=any?Math.round(t):null;
+  document.getElementById("total-score").textContent=n||"—";
+  var badge=document.getElementById("verdict-badge");
+  var txt=document.getElementById("verdict-text");
+  if(!n){badge.textContent="";txt.textContent="";return;}
+  var v=n>=90?{t:"強烈推薦錄用",c:"#27500A",bg:"#EAF3DE",r:"可獨當一面，值得長期培養"}:
+         n>=80?{t:"建議錄用",c:"#085041",bg:"#E1F5EE",r:"3個月內可上手，潛力佳"}:
+         n>=70?{t:"需人帶領",c:"#633806",bg:"#FAEEDA",r:"適合助理型角色，需資深人員帶領"}:
+               {t:"不建議錄用",c:"#791F1F",bg:"#FCEBEB",r:"核心能力不足，建議審慎考量"};
+  badge.textContent=v.t;badge.style.background=v.bg;badge.style.color=v.c;
+  txt.textContent=v.r;
+}
+
+function copyResult(){
+  var name=document.getElementById("f-name").value||"（未填）";
+  var date=document.getElementById("f-date").value||"（未填）";
+  var iwr=document.getElementById("f-iwr").value||"（未填）";
+  var overall=document.getElementById("overall").value||"（無）";
+  var t=0,any=false;
+  var lines=["【扶輪社執行秘書面試考核結果】","應試者："+name+" ｜ 日期："+date+" ｜ 面試官："+iwr,""];
+  SECS.forEach(function(s){
+    var vals=s.qs.map(function(q){return sc[s.id][q.id]||0;}).filter(function(v){return v>0;});
+    var avg=vals.length?vals.reduce(function(a,b){return a+b;},0)/vals.length:0;
+    if(avg>0){any=true;t+=(avg/5*100)*(s.w/100);}
+    lines.push("▸ "+s.t+"("+s.w+"%)："+(avg>0?avg.toFixed(1)+"/5":"未評"));
+  });
+  var total=any?Math.round(t):null;
+  lines.push("");
+  lines.push("加權總分："+(total||"未完成")+"/100");
+  if(total){
+    var vt=total>=90?"強烈推薦錄用":total>=80?"建議錄用":total>=70?"需人帶領":"不建議錄用";
+    lines.push("評核建議："+vt);
+  }
+  lines.push("");lines.push("綜合評語："+overall);
+  var text=lines.join("\n");
+  if(navigator.clipboard){
+    navigator.clipboard.writeText(text).then(function(){showToast("✓ 已複製！直接貼到 Line 群組即可分享評分結果。");}).catch(function(){fallbackCopy(text);});
+  }else{fallbackCopy(text);}
+}
+
+function fallbackCopy(text){
+  var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();document.execCommand("copy");document.body.removeChild(ta);
+  showToast("✓ 已複製！直接貼到 Line 群組即可分享評分結果。");
+}
+
+function showToast(msg){
+  var t=document.getElementById("toast");t.textContent=msg;t.style.display="block";
+  setTimeout(function(){t.style.display="none";},4000);
+}
+
+function clearAll(){
+  if(!confirm("確定要清除所有評分？"))return;
+  init();
+  document.getElementById("f-name").value="";
+  document.getElementById("f-date").value=new Date().toISOString().split("T")[0];
+  document.getElementById("f-iwr").value="";
+  document.getElementById("overall").value="";
+  SECS.forEach(function(s){s.qs.forEach(function(q){
+    document.querySelectorAll("#st-"+q.id+" .star").forEach(function(st){st.classList.remove("on");});
+    document.getElementById("sl-"+q.id).textContent="尚未評分";
+    document.getElementById("qn-"+q.id).value="";
+    document.querySelectorAll("[data-f]").forEach(function(el){el.classList.remove("on");});
+  });});
+  buildBars();updateTotal();
+  SECS.forEach(function(s){document.getElementById("sa-"+s.id).textContent="—";});
+}
+
+init();build();
+document.getElementById("f-date").value=new Date().toISOString().split("T")[0];
+</script>
+</body>
+</html>
